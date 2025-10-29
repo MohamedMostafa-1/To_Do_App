@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">To Do</div>
+      <div class="controls">
+        <div class="input-group">
+          <input type="text" id="taskInput" placeholder="Add a new task..." />
+        </div>
+        <div class="input-group">
+          <select id="taskCategory">
+            <option value="">Select category</option>
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="shopping">Shopping</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+       
+        <div class="input-group">
+          <input type="time" id="taskTime" />
+        </div>
+        <p id="error" class="error-message"></p>
+        <button id="addTaskBtn" onclick="addTask()">Add Task</button>
+      </div>
+      <ul id="taskList"></ul>
+      <div class="footer">Your tasks for today</div>
+    </div>
+    <!-- <script>
+        const tasks = JSON.parse(localStorage.getItem("tasks")) || []
+        let error= ''
+        //choose ui elements
+        const inputTask = document.getElementById("taskInput");
+        const inputCategory = document.getElementById("taskCategory");
+        const addTaskBtn = document.getElementById("addTaskBtn");
+        const taskTime = document.getElementById("taskTime");
+        const taskList = document.getElementById("taskList");
+        const uiError = document.getElementById("error");
+        const addTask =()=>{
+            let taskString = inputTask.value;
+            let taskCategory = inputCategory.value;
+            let time = taskTime.value;
+
+            if (!taskCategory || !taskString || !taskTime) {
+               error= "Please Enter task"
+               uiError.textContent= error 
+            }
+
+            const task={
+                name:taskString,
+                category:taskCategory,
+                time:time,
+                id:Date.now()
+            }
+            inputTask.value = "";
+            inputCategory.value = "";
+            taskTime.value = "";
+            uiError.textContent = "";
+            console.log(tasks);
+            renderTasks()
+        }
+
+        const renderTasks = ()=>{
+            taskList.innerHTML=""
+            tasks.forEach((task)=>{
+                const li = document.createElement('li')
+                li.className = `task-item ${task.completed ? "completed" : ""}`
+                li.innerHTML =`
+                 <span class="task-category category-${task.category}">${task.category}</span>
+                <div>
+                    <span class="task-text">${task.name}</span>
+                    <div class="task-time">${task.time}</div>
+                </div>
+                <div class="task-actions">
+                    <button onclick="toggleComplete(${task.id})">✔️</button>
+                    <button onclick="editTask(${task.id})">✏️</button>
+                    <button onclick="deleteTask(${task.id})">🗑️</button>
+                </div>
+                `
+                taskList.appendChild(li)
+            })
+        }
+    
+        function toggleComplete (id){
+            const task = tasks.find((t)=>t.id === id)
+            if (task) {
+                task.completed = !task.completed
+                renderTasks();
+                saveTask();
+            }
+        }
+        function editTask (id){
+            const task = tasks.find((t)=>t.id === id)
+            if (task) {
+                const Newtask=prompt('Edit task:', task.text)
+               if (Newtask !== null) {
+                task.name= Newtask
+                 renderTasks();
+                saveTask();
+               }
+            }
+        }
+        function deleteTask (id){
+            const task = tasks.find((t)=>t.id !== id)
+            renderTasks();
+            saveTask();
+        }
+
+
+
+        function saveTask(){
+            localStorage.setItem("tasks" ,JSON.stringify(tasks))
+        }
+        addTaskBtn.addEventListener("click", addTask);
+    </script> -->
+     <script src="script.js"></script> 
+  </body>
+</html>
